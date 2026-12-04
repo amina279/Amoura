@@ -245,16 +245,13 @@ function asLocalInputValue(date) {
   return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 function earliestPickup() { return new Date(Date.now() + 48 * 60 * 60 * 1000); }
-// Visa hela kalenderdagen som infaller 48 timmar framåt.
-// Den exakta 48-timmarsgränsen kontrolleras fortfarande vid inskickning.
-function asLocalDateStartValue(date) {
-  const pad = n => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T00:00`;
-}
 function refreshPickupMinimum() {
-  dateInput.min = asLocalDateStartValue(earliestPickup());
+  dateInput.min = asLocalInputValue(earliestPickup());
 }
+// Föreslå automatiskt en upphämtningstid 49 timmar framåt.
+// Kunden får välja en annan tid, men aldrig tidigare än 48 timmar framåt.
 refreshPickupMinimum();
+dateInput.value = asLocalInputValue(new Date(Date.now() + 49 * 60 * 60 * 1000));
 dateInput.addEventListener("focus", refreshPickupMinimum);
 
 const chooseHalawet = document.getElementById("chooseHalawet");
