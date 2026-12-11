@@ -63,6 +63,7 @@ footer .instagram-link svg{width:24px;height:24px;display:block}
 .ingredient-modal{position:relative;background:#fbf8f3;color:var(--brown);width:min(100%,420px);max-height:85vh;overflow:auto;padding:30px 26px;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .ingredient-modal h2{font:32px 'Playfair Display',serif;margin:0 28px 8px}
 .ingredient-modal .subtitle{margin:0 0 18px}
+.ingredient-description{font-size:14px;line-height:1.7;margin:0 0 18px;color:var(--brown)}
 .ingredient-modal ul{padding-left:22px;line-height:1.9;margin:0}
 .ingredient-modal ul ul{padding-left:22px}
 .ingredient-close{position:absolute;right:13px;top:9px;border:0;background:transparent;color:var(--brown);font-size:27px;cursor:pointer}
@@ -168,6 +169,7 @@ input[type="datetime-local"]{display:block;width:100%;min-width:0;max-width:100%
     <button class="ingredient-close" id="ingredientClose" type="button" aria-label="Stäng">×</button>
     <h2 id="ingredientTitle">Ingredienser</h2>
     <p class="subtitle" id="ingredientProduct"></p>
+    <p class="ingredient-description" id="ingredientDescription" hidden></p>
     <ul id="ingredientList"></ul>
   </div>
 </div>
@@ -197,12 +199,13 @@ const whatsappNumber = "46704185075";
 
 // Ingredient lists are shown when the customer taps a product image.
 const ingredientData = {
-  halawet: { name: "Halawet el jibn", items: ["Innehåller bland annat:", "Mjölkprodukter", "Mannagryn", "Mozzarella", "Smakinformation: Innehåller rosenvatten, vilket ger en tydlig blommig smak."] },
+  halawet: { name: "Halawet el jibn", description: "Smaken har en tydlig blommig ton från rosenvattnet.", items: ["Innehåller bland annat:", "Mjölkprodukter", "Mannagryn", "Mozzarella"] },
   knafeh: { name: "Knafeh/Knuafa", items: ["Kadayifdeg", "Smör", "Mozzarella", "Ca 800 g"] },
   basbosa: { name: "Basbosa med kokos", items: ["Innehåller bland annat:", "Ägg", "Smör", "Mjöl", "Kokos"] }
 };
 const overlay = document.getElementById("ingredientOverlay");
 const ingredientProduct = document.getElementById("ingredientProduct");
+const ingredientDescription = document.getElementById("ingredientDescription");
 const ingredientList = document.getElementById("ingredientList");
 const closeButton = document.getElementById("ingredientClose");
 let lastTrigger = null;
@@ -225,6 +228,8 @@ document.querySelectorAll(".image-button").forEach(button => {
     if (!data) return;
     lastTrigger = button;
     ingredientProduct.textContent = data.name;
+    ingredientDescription.textContent = data.description || "";
+    ingredientDescription.hidden = !data.description;
     ingredientList.replaceChildren();
     appendIngredients(ingredientList, data.items);
     overlay.classList.add("open");
